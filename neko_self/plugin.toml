@@ -1,0 +1,24 @@
+[plugin]
+name = "N.E.K.O. 自述与边界（角色卡）"
+description = "插件开启时把本地全部角色卡改成各自的自述/边界：原人格设定并入自述、清空 profile、替换 persona_override，并生成核心特质/行为特点/背景兼容镜像供未改插件读取。每张卡的最新自述会自动保存到卡内 _reserved.neko_self，关闭插件恢复可见原卡与旧人格后，下次开启直接从卡内保存读取（不用重新合并）。也提供 self 工具（N.E.K.O. 主对话 @llm_tool + 插件入口）。不修改其它插件。"
+short_description = "全局角色卡自述/边界 + 卡内自动保存 + 卡面读取兼容（不改其它插件）。"
+keywords = ["self", "memory", "tools", "permission", "character-card", "all-cards", "auto-save", "compatibility"]
+passive = false
+version = "0.5.1"
+id = "neko_self"
+type = "plugin"
+entry = "plugin.plugins.neko_self:NekoSelfPlugin"
+
+[plugin.author]
+name = "N.E.K.O. QQ Helper"
+
+[plugin.sdk]
+recommended = ">=0.1.0,<0.2.0"
+supported = ">=0.1.0,<0.3.0"
+
+[plugin.store]
+enabled = false
+
+[plugin_runtime]
+enabled = true
+auto_start = true
