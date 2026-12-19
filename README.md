@@ -1,8 +1,8 @@
-# neko_self
+﻿# neko_self
 
 让 N.E.K.O. 的角色卡拥有可自我维护的 **自述** 和只读的 **边界**；开启时作用于全部本地角色卡，关闭时回滚可见卡面，但把自述/边界保存在卡片内部供下次读取。
 
-当前版本：`0.5.1` · 许可：MIT
+当前版本：`0.5.2` · 许可：MIT
 
 ## 想法来源
 
@@ -18,7 +18,7 @@
 在 N.E.K.O. 插件管理里选择「导入插件包」，选中：
 
 ```text
-dist/neko_self-0.5.1.neko-plugin
+dist/neko_self-0.5.2.neko-plugin
 ```
 
 这是官方 `.neko-plugin` 格式。本仓库只有一个插件，所以没有 `.neko-bundle`。
@@ -39,7 +39,9 @@ dist/neko_self-0.5.1.neko-plugin
 1. 启动 `neko_self`。插件会一次性处理当前本地所有角色卡。
 2. 在卡面 UI 里查看或修改 `自述` / `边界`；所有卡都已有这两个字段，不需要为了叠加而切换当前卡。
 3. 也可以让 N.E.K.O. 主对话调用工具修改当前卡的 `自述`，或者从插件入口
-   `tool_specs` / `tool_call` 调用。
+   `tool_specs` / `tool_call` 调用。**工具不会自动触发**：需要模型选择调用；
+   人格提示已加入“自我维护”引导，但最直接的方式是明确说：
+   “先读你的自述，再用 neko_self_edit 把……写进去”。
 4. 关闭插件：可见字段与旧人格提示恢复；最新 `自述` / `边界` 留在卡内
    `_reserved.neko_self`。
 5. 再次开启：直接读取卡内保存块，不重新合并旧人格。
@@ -146,3 +148,4 @@ dist/neko_self-0.5.1.neko-plugin
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。灵感来源与第三方说明见 [NOTICE.md](NOTICE.md)。
+

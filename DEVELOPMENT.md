@@ -1,4 +1,4 @@
-# 开发与发布
+﻿# 开发与发布
 
 ## 仓库结构
 
@@ -18,7 +18,7 @@ neko_self/                插件源码
   LICENSE
   CHANGELOG.md
 dist/
-  neko_self-0.5.1.neko-plugin   官方可导入包
+  neko_self-0.5.2.neko-plugin   官方可导入包
 ```
 
 ## 本地开发
@@ -33,17 +33,17 @@ dist/
 POST /plugin-cli/build
 Content-Type: application/json
 
-{"mode":"single","plugin":"neko_self","out":"...\\neko_self-0.5.1.neko-plugin"}
+{"mode":"single","plugin":"neko_self","out":"...\\neko_self-0.5.2.neko-plugin"}
 ```
 
 `out` 必须位于运行后端的机器上的 `.neko-plugin-packages` 目录内。构建后可以校验：
 
 ```http
 POST /plugin-cli/inspect
-{"package":"neko_self-0.5.1.neko-plugin"}
+{"package":"neko_self-0.5.2.neko-plugin"}
 
 POST /plugin-cli/verify
-{"package":"neko_self-0.5.1.neko-plugin"}
+{"package":"neko_self-0.5.2.neko-plugin"}
 ```
 
 ## 发布到 GitHub
@@ -53,7 +53,7 @@ POST /plugin-cli/verify
 ```bash
 git init
 git add .
-git commit -m "neko_self v0.5.1"
+git commit -m "neko_self v0.5.2"
 git branch -M main
 git remote add origin <你的 GitHub 仓库地址>
 git push -u origin main
@@ -61,9 +61,9 @@ git push -u origin main
 
 创建 GitHub Release：
 
-- Tag：`v0.5.1`
+- Tag：`v0.5.2`
 - 正文：使用 `RELEASE_NOTES.md`
-- 附件：上传 `dist/neko_self-0.5.1.neko-plugin`
+- 附件：上传 `dist/neko_self-0.5.2.neko-plugin`
 
 不要把本机 `%LOCALAPPDATA%\N.E.K.O\plugins\neko_self\data` 下的数据、`characters.json`、
 API Key 或账号信息加进仓库；本源码目录已经隔离了这些内容。
@@ -72,3 +72,4 @@ API Key 或账号信息加进仓库；本源码目录已经隔离了这些内容
 
 - 版本号同时出现在 `VERSION`、`neko_self/plugin.toml`、发布说明和包文件名中，发布前保持一致。
 - `.neko-plugin` 是给 N.E.K.O. 导入的文件；`source.zip` 只用于 GitHub 源码分发。
+

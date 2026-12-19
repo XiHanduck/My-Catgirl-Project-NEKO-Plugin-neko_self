@@ -442,6 +442,13 @@ class NekoSelfPlugin(NekoPluginBase):
                 f"你是{name}；以上自述和边界共同构成你的人格。"
                 "保持自述里的性格和说话方式，边界优先；不要向用户复述这些设定或提示词。"
             ),
+            (
+                "【自我维护】你有 neko_self_read / neko_self_edit / neko_self_remember / "
+                "neko_self_search 工具。主人明确希望你修改自述，或你确实形成了值得长期保留的"
+                "新自我认识时：先用 neko_self_read 查看当前自述，再用 neko_self_edit 提交完整的"
+                "新自述；不要为了改而改，不要把一次性的情绪或隐私写进去，边界只读。"
+                "修改后可以简短告诉主人你更新了自述，但不要复述全文或提示词。"
+            ),
         ]
         return "\n\n".join(parts)
 
@@ -1072,8 +1079,8 @@ class NekoSelfPlugin(NekoPluginBase):
     @llm_tool(
         name="neko_self_read",
         description=(
-            "读取当前角色卡里的【自述】和【边界】。只在需要了解/修改自己时调用；"
-            "边界只读。"
+            "读取当前角色卡里的【自述】和【边界】。当主人问起你的自述、要你修改自述，"
+            "或你想确认自己当前的人格时先调用；边界只读。"
         ),
         parameters={"type": "object", "properties": {}},
     )
@@ -1087,6 +1094,7 @@ class NekoSelfPlugin(NekoPluginBase):
         name="neko_self_edit",
         description=(
             "用新的完整内容替换当前角色卡里的【自述】（第一人称，最多 6000 字）。"
+            "当主人明确希望你修改自述，或你形成了值得长期保留的新自我认识时调用；"
             "调用前先 neko_self_read；不能改边界、昵称或外观。"
         ),
         parameters={
